@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "x-superagent-multiskills",
+  "version": "1.0.0",
+  "description": "14 X skills for research, posts, threads, replies and analytics with a local approval queue.",
+  "author": {
+    "name": "Vincenzo Picciuolo, HRN Innovation Technologies Ltd",
+    "url": "https://github.com/vpicciuolo/"
+  },
+  "repository": "https://github.com/vpicciuolo/X-SuperAgent-MultiSkills",
+  "keywords": [
+    "x-twitter",
+    "agent-skills",
+    "codex",
+    "claude-code",
+    "content-strategy",
+    "analytics",
+    "local-first",
+    "oyyo"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/oyyo-x-setup/SKILL.md"
+    }
+  },
+  "license": "MIT"
+}

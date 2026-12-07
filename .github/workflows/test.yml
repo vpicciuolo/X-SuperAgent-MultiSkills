@@ -1,0 +1,40 @@
+name: Test all skills
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python plugins/x-superagent-multiskills/scripts/validate_pack.py
+      - run: python -m unittest discover -s plugins/x-superagent-multiskills/tests -v
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: validate
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Package the tested commit
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+          git archive --format=zip --prefix=X-SuperAgent-MultiSkills/ -o X-SuperAgent-MultiSkills.zip HEAD
+          sha256sum X-SuperAgent-MultiSkills.zip > SHA256SUMS
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" X-SuperAgent-MultiSkills.zip SHA256SUMS \
+            --verify-tag --title "X SuperAgent MultiSkills $GITHUB_REF_NAME" \
+            --notes-file CHANGELOG.md
