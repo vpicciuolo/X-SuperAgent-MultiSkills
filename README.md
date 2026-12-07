@@ -6,7 +6,26 @@ Turn a source into an X post or thread, review the exact wording and target, and
 
 **You control publishing.** This edition stores drafts, approvals and receipts locally. It cannot sign in, read a live feed or post to X. Your chosen AI client may process text remotely.
 
-[Download the release](https://github.com/vpicciuolo/X-SuperAgent-MultiSkills/releases) · [Setup and removal](docs/QUICKSTART.md) · [Examples](docs/PROMPT_COOKBOOK.md) · [Privacy](SECURITY.md)
+[Download v1.0.0 ZIP](https://github.com/vpicciuolo/X-SuperAgent-MultiSkills/releases/download/v1.0.0/X-SuperAgent-MultiSkills-1.0.0.zip) · [Setup and removal](docs/QUICKSTART.md) · [Examples](docs/PROMPT_COOKBOOK.md) · [Privacy](SECURITY.md)
+
+## First public release · 7 December 2026
+
+[Version 1.0.0](https://github.com/vpicciuolo/X-SuperAgent-MultiSkills/releases/tag/v1.0.0) brings together **14 skills** for researching, writing and reviewing posts, threads, replies and quotes. The local queue saves the version you approve, flags duplicate drafts and records the outcome you enter. The CSV report distinguishes missing values from zero.
+
+For LinkedIn, use the companion [LinkedIn SuperAgent MultiSkills](https://github.com/vpicciuolo/Linkedin-SuperAgent-MultiSkills). Both projects use the same [MIT license](LICENSE).
+
+<details>
+<summary>Verify the ZIP before unpacking</summary>
+
+Save the [ZIP](https://github.com/vpicciuolo/X-SuperAgent-MultiSkills/releases/download/v1.0.0/X-SuperAgent-MultiSkills-1.0.0.zip) and its [SHA-256 checksum](https://github.com/vpicciuolo/X-SuperAgent-MultiSkills/releases/download/v1.0.0/X-SuperAgent-MultiSkills-1.0.0.sha256) in the same directory. On Linux, run
+
+```sh
+sha256sum -c X-SuperAgent-MultiSkills-1.0.0.sha256
+```
+
+On macOS, use `shasum -a 256 -c X-SuperAgent-MultiSkills-1.0.0.sha256`. In PowerShell, run `Get-FileHash .\X-SuperAgent-MultiSkills-1.0.0.zip -Algorithm SHA256` and compare the hash with the checksum file.
+
+</details>
 
 ## Try it in two minutes
 
@@ -54,6 +73,8 @@ Open [the plugin folder](plugins/x-superagent-multiskills) in a compatible clien
 Browser-assisted and official-API settings only record your intended workflow. They do not install a browser bot or API adapter. Check [X’s automation rules](https://help.x.com/en/rules-and-policies/x-automation) before connecting other software. Results depend on the account, audience and context. No growth, distribution, compliance or account safety is guaranteed.
 
 ## Development
+
+The [7 December test run](https://github.com/vpicciuolo/X-SuperAgent-MultiSkills/actions/runs/47847582172) passed all 15 tests on Python 3.10 and 3.13 across Linux, Windows and Intel macOS. To validate your copy, run
 
 ```sh
 python plugins/x-superagent-multiskills/scripts/validate_pack.py
